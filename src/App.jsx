@@ -1,29 +1,25 @@
-import { useEffect, useState, Fragment } from "react";
+import { useEffect, useState } from "react";
+import "./App.css";
 
-function UserC() {
-  const [users, setUsers] = useState([]);
-
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((res) => res.json())
-      .then((data) => {
-        setUsers(data);
-      });
-  }, []);
-
-  return <UserRow user={users} />;
-}
-
-function UserRow({ user }) {
+function Input({ label, value, onChange }) {
   return (
-    <ul>
-      {user.map((item) => (
-        <Fragment key={item.id}>
-          <li>{item.name}</li>
-          <li>{item.email}</li>
-        </Fragment>
-      ))}
-    </ul>
+    <div>
+      <label>{label}</label>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
   );
 }
 
+export default function App() {
+  const [nom, setNom] = useState("");
+
+  return (
+    <div>
+      <Input label="nom" value={nom} onChange={setNom} />
+    </div>
+  );
+}
