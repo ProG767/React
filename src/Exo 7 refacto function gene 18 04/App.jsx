@@ -21,6 +21,40 @@ function generateUser() {
   }));
 }
 
+
+
+function UserC() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((res) => res.json())
+      .then((data) => {
+        setUsers(data);
+      })
+      .catch((err) => console.log(err));
+  }, []);
+
+  return <UserRow users={users} />;
+}
+
+function UserRow({ users }) {
+  return (
+    <ul>
+      {users.map((item) => (
+        <li key={item.id}>
+          {item.name} - {item.email}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
+
+
+
+
 function App() {
   const [compte, setCompte] = useState(0);
   const [checked, setChecked] = useState(false);
@@ -76,6 +110,7 @@ function App() {
       <Button label="croissant" onClick={onOrdoner} />
       {message && <p>{message}</p>}
       <Checkbox onChange={setChecked} />
+      <UserC />
     </div>
   );
 }

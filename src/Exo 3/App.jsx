@@ -1,13 +1,22 @@
-import { useSate } from "react";
+import { useState } from "react";
 
 function App() {
   const [name, setName] = useState("");
   const [trouver, setTrouver] = useState("");
 
   const users = [
-    { id: 1, nom: "alice", age: 25 },
+    { id: 1, nom: "Alice", age: 25 },
     { id: 2, nom: "Bob", age: 30 },
     { id: 3, nom: "Anna", age: 22 },
+    { id: 1, nom: "Mama", age: 25 },
+    { id: 2, nom: "Nono", age: 30 },
+    { id: 3, nom: "Lolo", age: 22 },
+    { id: 1, nom: "Riri", age: 25 },
+    { id: 2, nom: "Biob", age: 30 },
+    { id: 3, nom: "Ranna", age: 22 },
+    { id: 1, nom: "Mirama", age: 25 },
+    { id: 2, nom: "Namono", age: 30 },
+    { id: 3, nom: "Ligolo", age: 22 },
   ];
 
   const trouve = users.find(
@@ -16,7 +25,7 @@ function App() {
 
   return (
     <>
-      <Input value={name} onChange={setName} />
+      <Input value={trouver} onChange={setTrouver} />
       {trouve ? (
         <p>
           {trouve.nom} - {trouve.age} ans
